@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.41.2](https://github.com/chanzuckerberg/aws-oidc/compare/v0.41.1...v0.41.2) (2026-12-14)
+
+
+### Misc
+
+* bump chanzuckerberg/github-actions from 6.43.1 to 6.43.2 ([#1311](https://github.com/chanzuckerberg/aws-oidc/issues/1311)) ([e81c2e4](https://github.com/chanzuckerberg/aws-oidc/commit/e81c2e492218a6b1767b8b661943ef3daa590c52))
+* bump chanzuckerberg/github-actions/.github/workflows/argus-builder-dispatch.yaml from 6.43.1 to 6.43.2 ([#1312](https://github.com/chanzuckerberg/aws-oidc/issues/1312)) ([cc6c23d](https://github.com/chanzuckerberg/aws-oidc/commit/cc6c23d5d142cea06dd6e6ebcea6913ee5f8cc9f))
+
 ## [0.41.1](https://github.com/chanzuckerberg/aws-oidc/compare/v0.41.0...v0.41.1) (2026-12-07)
 
 
