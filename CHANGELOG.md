@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.41.3](https://github.com/chanzuckerberg/aws-oidc/compare/v0.41.2...v0.41.3) (2027-01-01)
+
+
+### Misc
+
+* bump chanzuckerberg/github-actions from 6.43.2 to 6.44.0 ([#1316](https://github.com/chanzuckerberg/aws-oidc/issues/1316)) ([5002b7d](https://github.com/chanzuckerberg/aws-oidc/commit/5002b7dfa8f501fc8e79e56aba7fa51f28b578ba))
+* bump chanzuckerberg/github-actions from 6.44.0 to 6.44.1 ([#1318](https://github.com/chanzuckerberg/aws-oidc/issues/1318)) ([1694f7d](https://github.com/chanzuckerberg/aws-oidc/commit/1694f7d5e0226e72776cd6d09b1c361ab404cd2c))
+* bump chanzuckerberg/github-actions/.github/workflows/argus-builder-dispatch.yaml from 6.43.2 to 6.44.0 ([#1315](https://github.com/chanzuckerberg/aws-oidc/issues/1315)) ([580e8d7](https://github.com/chanzuckerberg/aws-oidc/commit/580e8d75e3cefa1c5c787e193942723a46670f92))
+* bump chanzuckerberg/github-actions/.github/workflows/argus-builder-dispatch.yaml from 6.44.0 to 6.44.1 ([#1319](https://github.com/chanzuckerberg/aws-oidc/issues/1319)) ([5f5a991](https://github.com/chanzuckerberg/aws-oidc/commit/5f5a991b29a818701175debd6614b8d0c8e1e966))
+* bump golang.org/x/text from 0.37.0 to 0.39.0 ([#1320](https://github.com/chanzuckerberg/aws-oidc/issues/1320)) ([acf247a](https://github.com/chanzuckerberg/aws-oidc/commit/acf247a5c719bde040d50f2e7cd27db48931ee95))
+
 ## [0.41.2](https://github.com/chanzuckerberg/aws-oidc/compare/v0.41.1...v0.41.2) (2026-12-14)
 
 
