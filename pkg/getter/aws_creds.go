@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/aws/arn"
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/sts"
 	"github.com/chanzuckerberg/go-misc/oidc/v5/cli/client"
@@ -17,13 +18,12 @@ func GetAWSAssumeIdentity(
 	roleARN string,
 	sessionDuration time.Duration,
 ) (*sts.AssumeRoleWithWebIdentityOutput, error) {
-	// AssumeRoleWithWebIdentity is a global STS operation; the region only
-	// selects the endpoint. A credential_process subprocess inherits neither the
-	// caller's --region flag nor the profile's region, and the SDK endpoint
-	// resolver rejects an empty region ("Missing Region"), so fall back to
-	// us-east-1 when nothing else resolves one. An explicit AWS_REGION /
-	// AWS_DEFAULT_REGION still takes precedence over this default.
-	cfg, err := config.LoadDefaultConfig(ctx, config.WithDefaultRegion("us-east-1"))
+	// A credential_process subprocess inherits neither the caller's --region
+	// flag nor the profile's region, and the SDK endpoint resolver rejects an
+	// empty region ("Missing Region"), so fall back to a default region when
+	// nothing else resolves one. An explicit AWS_REGION / AWS_DEFAULT_REGION
+	// still takes precedence over this default.
+	cfg, err := config.LoadDefaultConfig(ctx, config.WithDefaultRegion(defaultSTSRegion(roleARN)))
 	if err != nil {
 		return nil, fmt.Errorf("loading AWS config: %w", err)
 	}
@@ -52,4 +52,16 @@ func GetAWSAssumeIdentity(
 		return nil, fmt.Errorf("nil Token from AWS")
 	}
 	return tokenOutput, nil
+}
+
+// defaultSTSRegion returns the STS region to use when nothing else resolves
+// one. In the commercial partition, AssumeRoleWithWebIdentity is a global
+// operation and the region only selects the endpoint. The China partition has
+// no global endpoint: a role there can only be assumed through a China region.
+func defaultSTSRegion(roleARN string) string {
+	parsed, err := arn.Parse(roleARN)
+	if err == nil && parsed.Partition == "aws-cn" {
+		return "cn-north-1"
+	}
+	return "us-east-1"
 }
